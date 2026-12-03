@@ -1,0 +1,57 @@
+<app-header titulo="Reserva de hotel"></app-header>
+
+<ion-content class="ion-padding">
+
+  <form #formulario="ngForm" (ngSubmit)="onSubmit(formulario)">
+
+    <ion-list-header>
+      <ion-label>Formulario válido: {{ formulario.valid && fechaValida && nochesValidas }}</ion-label>
+    </ion-list-header>
+
+    <!-- Nombre del cliente -->
+    <ion-item>
+      <ion-label>Nombre del cliente:</ion-label>
+      <ion-input type="text" name="nombre" placeholder="Nombre completo"
+        [(ngModel)]="reserva.nombre" required></ion-input>
+    </ion-item>
+
+    <!-- Fecha de ingreso -->
+    <ion-item>
+      <ion-label>Fecha de ingreso:</ion-label>
+      <ion-input type="date" name="fechaIngreso"
+        [(ngModel)]="reserva.fechaIngreso" [min]="hoy" required></ion-input>
+    </ion-item>
+    <ion-note color="danger" *ngIf="reserva.fechaIngreso && !fechaValida">
+      La fecha de ingreso no puede ser menor a la fecha actual.
+    </ion-note>
+
+    <!-- Número de noches -->
+    <ion-item>
+      <ion-label>Número de noches:</ion-label>
+      <ion-input type="number" name="noches" placeholder="Ej: 3"
+        [(ngModel)]="reserva.noches" required></ion-input>
+    </ion-item>
+    <ion-note color="danger" *ngIf="reserva.noches !== null && !nochesValidas">
+      El número de noches debe ser mayor a 0.
+    </ion-note>
+
+    <!-- Número de habitación -->
+    <ion-item>
+      <ion-label>Número de habitación:</ion-label>
+      <ion-input type="text" name="habitacion" placeholder="Ej: 101"
+        maxlength="3" pattern="^[0-9]{3}$"
+        [(ngModel)]="reserva.habitacion" required></ion-input>
+    </ion-item>
+    <ion-note color="danger" *ngIf="reserva.habitacion && formulario.controls['habitacion']?.invalid">
+      La habitación debe tener exactamente 3 dígitos.
+    </ion-note>
+
+    <!-- Botón bloqueado si el formulario es inválido -->
+    <ion-button type="submit" expand="block" class="ion-margin-top"
+      [disabled]="formulario.invalid || !fechaValida || !nochesValidas">
+      Reservar
+    </ion-button>
+
+  </form>
+
+</ion-content>
